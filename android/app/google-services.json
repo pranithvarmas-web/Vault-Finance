@@ -1,0 +1,38 @@
+{
+  "project_info": {
+    "project_number": "117788972188",
+    "project_id": "vault-497117",
+    "storage_bucket": "vault-497117.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:117788972188:android:0fad1753cfa4a0e16e4959",
+        "android_client_info": {
+          "package_name": "com.finance.vault"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "117788972188-q5er5pqpmu8b8o3f4iprpbcnhdlba1c3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.finance.vault",
+            "certificate_hash": "58f98b37f0ac130e5619a17bc8d4a2540b0f2775"
+          }
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD2EPeyvBkuIQWHyAhlFoiEDoYsPNp4Rlc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

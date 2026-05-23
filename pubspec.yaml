@@ -1,0 +1,80 @@
+name: vault
+description: "AI-powered personal CFO for India's middle class."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Backend
+  supabase_flutter: ^2.3.4
+
+  # State Management — BLoC
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.7
+
+
+  # Charts
+  fl_chart: ^0.69.0
+
+  # UI
+  flutter_animate: ^4.5.0
+  gap: ^3.0.1
+
+  # Environment variables
+  flutter_dotenv: ^5.1.0
+
+  # Google Sign-In
+  google_sign_in: ^6.2.1
+
+  # HTTP (Claude API via Supabase Edge Function)
+  http: ^1.2.1
+
+  # Subscriptions
+  purchases_flutter: ^10.0.1
+
+  # Analytics
+  posthog_flutter: ^4.0.1
+
+  # Local storage
+  shared_preferences: ^2.3.0
+
+  # Number/date formatting
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - .env
+
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins/Poppins-Bold.ttf
+          weight: 700
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/app_icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#0A0E1A"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
