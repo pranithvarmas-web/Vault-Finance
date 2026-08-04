@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../core/locator.dart';
-import '../modules/auth/bloc/auth_bloc.dart';
-import '../modules/auth/views/auth_screen.dart';
-import '../modules/chat/bloc/chat_bloc.dart';
-import '../modules/home/bloc/home_bloc.dart';
-import '../modules/home/views/home_screen.dart';
-import '../modules/missions/bloc/missions_bloc.dart';
-import '../modules/onboarding/bloc/onboarding_bloc.dart';
-import '../modules/onboarding/views/onboarding_screen.dart';
-import '../modules/splash/views/splash_screen.dart';
+import '../core/di/injection.dart';
+import '../features/auth/presentation/bloc/auth_bloc.dart';
+import '../features/auth/presentation/views/auth_screen.dart';
+import '../features/chat/presentation/bloc/chat_bloc.dart';
+import '../features/dashboard/presentation/bloc/home_bloc.dart';
+import '../features/dashboard/presentation/views/home_screen.dart';
+import '../features/onboarding/presentation/bloc/onboarding_bloc.dart';
+import '../features/onboarding/presentation/views/onboarding_screen.dart';
+import '../features/missions/presentation/bloc/missions_bloc.dart';
+import '../features/splash/presentation/views/splash_screen.dart';
 
 class Routes {
   Routes._();
@@ -27,7 +27,7 @@ class Routes {
       case auth:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
-            create: (_) => AuthBloc(repository: Locator.auth),
+            create: (_) => getIt<AuthBloc>(),
             child: const AuthScreen(),
           ),
         );
@@ -35,10 +35,7 @@ class Routes {
       case onboarding:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
-            create: (_) => OnboardingBloc(
-              repository: Locator.onboarding,
-              existingProfile: Locator.session.profile,
-            ),
+            create: (_) => getIt<OnboardingBloc>(),
             child: const OnboardingScreen(),
           ),
         );
@@ -48,15 +45,14 @@ class Routes {
           builder: (_) => MultiBlocProvider(
             providers: [
               BlocProvider(
-                create: (_) => HomeBloc(repository: Locator.home)
-                  ..add(const HomeDashboardLoaded()),
+                create: (_) => getIt<HomeBloc>()..add(const HomeDashboardLoaded()),
               ),
               BlocProvider(
-                create: (_) => MissionsBloc(repository: Locator.missions)
+                create: (_) => getIt<MissionsBloc>()
                   ..add(const MissionLoadRequested()),
               ),
               BlocProvider(
-                create: (_) => ChatBloc(repository: Locator.chat),
+                create: (_) => getIt<ChatBloc>(),
               ),
             ],
             child: const HomeScreen(),
